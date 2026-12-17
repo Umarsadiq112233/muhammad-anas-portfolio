@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: var(--ink);
+  --color-glow: #3aa0ff;
+  --color-steel: #5b7597;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+:root {
+  --ink: #0d1a2c;
+  --bg1: #e6ebf2;
+  --bg2: #bcc8d8;
+  --bg3: #8fa0b8;
+  --g1: rgba(255, 255, 255, 0.62);
+  --g2: rgba(255, 255, 255, 0.14);
+  --g3: rgba(255, 255, 255, 0.34);
+  --edge: rgba(255, 255, 255, 0.85);
+  --wave-a: rgba(255, 255, 255, 0.55);
+  --wave-b: rgba(150, 175, 210, 0.35);
+  --shadow: rgba(35, 55, 90, 0.4);
+}
+[data-theme="dark"] {
+  --ink: #eef3fb;
+  --bg1: #2a3445;
+  --bg2: #1c2433;
+  --bg3: #121824;
+  --g1: rgba(255, 255, 255, 0.16);
+  --g2: rgba(255, 255, 255, 0.03);
+  --g3: rgba(255, 255, 255, 0.09);
+  --edge: rgba(255, 255, 255, 0.28);
+  --wave-a: rgba(170, 195, 235, 0.22);
+  --wave-b: rgba(80, 120, 190, 0.22);
+  --shadow: rgba(0, 0, 0, 0.55);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { background: var(--bg2); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: rgba(58, 160, 255, 0.35); }
+:focus-visible { outline: 2px solid #3aa0ff; outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- glass ---------- */
+.glass {
+  background: linear-gradient(145deg, var(--g1), var(--g2) 52%, var(--g3));
+  border: 1px solid var(--edge);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.9), inset 0 -10px 24px -12px rgba(255, 255, 255, 0.35), 0 22px 44px -20px var(--shadow);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+[data-theme="dark"] .glass { box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 22px 44px -20px var(--shadow); }
+.shine { overflow: hidden; isolation: isolate; }
+.shine::after {
+  content: ""; position: absolute; inset: -20% -60%; z-index: 2; pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.75) 50%, transparent 58%);
+  transform: translateX(-100%); transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.shine:hover::after { transform: translateX(100%); }
+.press { transition: transform 0.2s ease; }
+.press:active { transform: scale(0.96); }
+
+/* ---------- text ---------- */
+.sheen-text {
+  background: linear-gradient(100deg, var(--ink) 38%, #5aa9ff 50%, var(--ink) 62%);
+  background-size: 250% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 6s ease-in-out 1.8s infinite;
+}
+@keyframes sheen { 0% { background-position: 100% 0; } 35%, 100% { background-position: 0% 0; } }
+.letter { display: inline-block; animation: letter-shine 7s ease-in-out infinite; }
+@keyframes letter-shine {
+  0%, 18%, 100% { color: var(--ink); text-shadow: none; }
+  7% { color: #6fb3ff; text-shadow: 0 0 22px rgba(90, 169, 255, 0.55); }
+}
+.caret::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: #3aa0ff; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- motion ---------- */
+@keyframes floaty { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -14px, 0); } }
+.float { animation: floaty 7s ease-in-out infinite; will-change: transform; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes wave-left { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes wave-right { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes sweep { 0% { transform: translate3d(-60%, 0, 0) skewX(-18deg); } 100% { transform: translate3d(160%, 0, 0) skewX(-18deg); } }
+@keyframes drift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(40px, -30px, 0) scale(1.15); } }
+.wave { animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
