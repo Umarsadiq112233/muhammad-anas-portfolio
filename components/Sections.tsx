@@ -1,4 +1,4 @@
-import { Award, BarChart3, Braces, Brain, Briefcase, Camera, Code2, Cpu, Database, Eye, FlaskConical, GitBranch, Globe, GraduationCap, Hand, Layers, Network, Palette, ScanEye, Sigma, Table2, Terminal, Boxes, Coffee, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Award, BarChart3, Braces, Brain, Briefcase, Camera, Code2, Cpu, Database, Eye, FlaskConical, GitBranch, Globe, GraduationCap, Hand, Layers, Network, Palette, ScanEye, Sigma, Table2, Terminal, Boxes, Coffee, type LucideIcon } from "lucide-react";
 import { certifications, education, experience, services, skillGroups } from "@/lib/data";
 import { GlassCard } from "./GlassCard";
 import { MediaPipeMark, OpenCVMark, PythonMark } from "./Marks";
@@ -104,12 +104,24 @@ export function Experience() {
           <GlassCard className="h-full rounded-3xl p-6">
             <h3 className="mb-3 font-display text-xl font-bold">Certifications</h3>
             <ul className="space-y-3">
-              {certifications.map((c) => (
-                <li key={c.name} className="glass flex items-center gap-3 rounded-2xl p-3.5">
-                  <Award size={22} className="shrink-0 text-glow" />
-                  <span className="text-sm"><b className="block">{c.name}</b><span className="text-ink/65">{c.issuer}{c.date ? ` · ${c.date}` : ""}</span></span>
-                </li>
-              ))}
+              {certifications.map((c, i) => {
+                const body = (
+                  <>
+                    <Award size={22} className="shrink-0 text-glow" />
+                    <span className="text-sm"><b className="block">{c.name}</b><span className="text-ink/65">{c.issuer}{c.date ? ` · ${c.date}` : ""}</span></span>
+                    {c.href && <ArrowUpRight size={16} className="ml-auto shrink-0 text-ink/60" />}
+                  </>
+                );
+                return (
+                  <li key={`${c.name}-${i}`}>
+                    {c.href ? (
+                      <a href={c.href} target="_blank" rel="noopener noreferrer" className="glass press flex items-center gap-3 rounded-2xl p-3.5">{body}</a>
+                    ) : (
+                      <div className="glass flex items-center gap-3 rounded-2xl p-3.5">{body}</div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </GlassCard>
         </Reveal>

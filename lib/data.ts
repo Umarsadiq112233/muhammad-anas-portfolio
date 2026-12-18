@@ -37,20 +37,20 @@ export const projects = [
     featured: true,
   },
   {
-    slug: "tutor",
-    title: "Tutor Learning Website",
-    image: "/projects/tutor.svg",
-    alt: "Illustration of a laptop showing a learning dashboard",
-    description: "Learning platform with login/signup, a student dashboard, Python, C++ and ML course areas, placement and topic quizzes, and progression after passing.",
-    stack: ["Python", "MySQL", "JavaScript", "HTML / CSS"],
+    slug: "retail-sales",
+    title: "Retail Sales Data Analysis",
+    image: "/projects/retail-sales.svg",
+    alt: "Illustration of a bar chart showing monthly sales",
+    description: "Cleaned and analysed 541,909 UCI retail transactions, handling missing values, duplicates, cancellations and invalid prices. Found £9.75M net revenue, 84.59% UK contribution and November seasonality, with 6 charts and business insights.",
+    stack: ["Python", "Pandas", "Matplotlib", "Seaborn"],
   },
   {
-    slug: "bird-game",
-    title: "Bird Game",
-    image: "/projects/bird.svg",
-    alt: "Illustration of a 2D game scene with a bird",
-    description: "A small 2D game built with Python and Pygame, with keyboard-controlled player movement.",
-    stack: ["Python", "Pygame"],
+    slug: "churn",
+    title: "Customer Churn Prediction",
+    image: "/projects/tutor.svg",
+    alt: "Illustration of a laptop showing an analytics dashboard",
+    description: "Churn model on the IBM Telco dataset (7,043 customers) comparing Logistic Regression, Decision Tree and Random Forest. Logistic Regression was chosen via cross-validation, reaching 0.783 recall and 0.841 ROC-AUC on the test set, with a Streamlit app for live churn probability.",
+    stack: ["Python", "Scikit-learn", "Pandas", "Streamlit"],
   },
 ];
 
@@ -69,7 +69,8 @@ export const education = { degree: "BS Computer Science", school: "Sir Syed CASE
 export const certifications = [
   { name: "Data Science", issuer: "Next Gen Learners", date: "Nov 2026" },
   { name: "AWS Academy Cloud Foundations", issuer: "AWS Academy", date: "11 Jun 2026" },
-  { name: "Introduction to AI", issuer: "Simplilearn", date: "" },
+  { name: "Introduction to Artificial Intelligence", issuer: "Simplilearn (SkillUp)", date: "11 Dec 2026", href: "https://simpli.app.link/kaMG1uQgX8b" },
+  { name: "Cyber Threat Intelligence for Beginners", issuer: "Simplilearn (SkillUp)", date: "17 Dec 2026", href: "https://simpli.app.link/ao5Tzo8bX8b" },
 ];
 
 export const services = [
