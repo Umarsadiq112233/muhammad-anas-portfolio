@@ -107,8 +107,13 @@ export function Experience() {
               {certifications.map((c, i) => {
                 const body = (
                   <>
-                    <Award size={22} className="shrink-0 text-glow" />
-                    <span className="text-sm"><b className="block">{c.name}</b><span className="text-ink/65">{c.issuer}{c.date ? ` · ${c.date}` : ""}</span></span>
+                    {c.thumb ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={c.thumb} alt={`${c.name} certificate preview`} width={96} height={72} loading="lazy" decoding="async" className="h-[42px] w-14 shrink-0 rounded-lg object-cover ring-1 ring-white/30" />
+                    ) : (
+                      <Award size={22} className="shrink-0 text-glow" />
+                    )}
+                    <span className="min-w-0 text-sm"><b className="block">{c.name}</b><span className="text-ink/65">{c.issuer}{c.date ? ` · ${c.date}` : ""}</span></span>
                     {c.href && <ArrowUpRight size={16} className="ml-auto shrink-0 text-ink/60" />}
                   </>
                 );

@@ -67,8 +67,8 @@ export const experience = {
 export const education = { degree: "BS Computer Science", school: "Sir Syed CASE Institute of Technology, Islamabad", cgpa: "2.37 / 4.00" };
 
 export const certifications = [
-  { name: "Data Science", issuer: "Next Gen Learners", date: "Nov 2026" },
-  { name: "AWS Academy Cloud Foundations", issuer: "AWS Academy", date: "11 Jun 2026" },
+  { name: "Data Science Internship", issuer: "NextGen Learners", date: "Nov 2026", href: "/certificates/nextgen-data-science.webp", thumb: "/certificates/nextgen-data-science.webp" },
+  { name: "AWS Academy Cloud Foundations", issuer: "AWS Academy", date: "11 Jun 2026", href: "/certificates/aws-cloud-foundations.pdf", thumb: "/certificates/aws-cloud-foundations.jpg" },
   { name: "Introduction to Artificial Intelligence", issuer: "Simplilearn (SkillUp)", date: "11 Dec 2026", href: "https://simpli.app.link/kaMG1uQgX8b" },
   { name: "Cyber Threat Intelligence for Beginners", issuer: "Simplilearn (SkillUp)", date: "17 Dec 2026", href: "https://simpli.app.link/ao5Tzo8bX8b" },
 ];
